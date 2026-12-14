@@ -220,16 +220,16 @@ export const ChatView: React.FC<ChatViewProps> = ({ user, authReady, onBookShort
   };
 
   return (
-    <section className="mx-auto max-w-4xl flex flex-col h-[calc(100vh-11rem)] md:h-[calc(100vh-9rem)] min-h-[480px] rounded-3xl bg-white border border-[#DCE7E4] overflow-hidden">
+    <section className="mx-auto max-w-4xl flex flex-col h-[calc(100vh-11rem)] md:h-[calc(100vh-9rem)] min-h-[480px] rounded-3xl bg-white dark:bg-[#121E1D] border border-[#DCE7E4] dark:border-[#243836] overflow-hidden">
       {/* Chat Header */}
-      <div className="flex items-center justify-between gap-4 px-5 py-4 border-b border-[#ECF2F0] bg-white">
+      <div className="flex items-center justify-between gap-4 px-5 py-4 border-b border-[#ECF2F0] dark:border-[#1E302E] bg-white dark:bg-[#121E1D]">
         <div className="flex items-center gap-3 min-w-0">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#E6F4F1] text-[#0F766E]">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#E6F4F1] dark:bg-[#13312E] text-[#0F766E] dark:text-[#5EEAD4]">
             <Bot className="w-5 h-5" />
           </div>
           <div className="min-w-0 text-start">
-            <h2 className="text-base font-bold text-[#0F2624] truncate">{t.chat.title}</h2>
-            <p className="text-xs text-[#4E6562] truncate">{t.chat.subtitle}</p>
+            <h2 className="text-base font-bold text-[#0F2624] dark:text-[#ECF4F3] truncate">{t.chat.title}</h2>
+            <p className="text-xs text-[#4E6562] dark:text-[#9AB2AF] truncate">{t.chat.subtitle}</p>
           </div>
         </div>
 
@@ -238,7 +238,7 @@ export const ChatView: React.FC<ChatViewProps> = ({ user, authReady, onBookShort
             <button
               type="button"
               onClick={onBookShortcut}
-              className="min-h-[40px] inline-flex items-center gap-1.5 rounded-xl bg-[#E6F4F1] px-3 py-2 text-xs font-semibold text-[#0F766E] hover:bg-[#0F766E] hover:text-white transition-colors cursor-pointer whitespace-nowrap"
+              className="min-h-[40px] inline-flex items-center gap-1.5 rounded-xl bg-[#E6F4F1] dark:bg-[#13312E] px-3 py-2 text-xs font-semibold text-[#0F766E] dark:text-[#5EEAD4] hover:bg-[#0F766E] hover:text-white transition-colors cursor-pointer whitespace-nowrap"
             >
               <CalendarPlus className="w-4 h-4 shrink-0" />
               <span className="hidden sm:inline">{t.chat.bookShortcut}</span>
@@ -247,7 +247,7 @@ export const ChatView: React.FC<ChatViewProps> = ({ user, authReady, onBookShort
           <button
             type="button"
             onClick={handleClearChat}
-            className="min-h-[40px] inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-medium text-[#4E6562] hover:bg-[#ECF2F0] hover:text-[#0F2624] transition-colors cursor-pointer whitespace-nowrap"
+            className="min-h-[40px] inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-medium text-[#4E6562] dark:text-[#9AB2AF] hover:bg-[#ECF2F0] dark:hover:bg-[#1A2B29] hover:text-[#0F2624] dark:hover:text-[#ECF4F3] transition-colors cursor-pointer whitespace-nowrap"
           >
             <Trash2 className="w-4 h-4 shrink-0" />
             <span className="hidden sm:inline">{t.chat.clearChat}</span>
@@ -256,7 +256,7 @@ export const ChatView: React.FC<ChatViewProps> = ({ user, authReady, onBookShort
       </div>
 
       {/* Messages */}
-      <div className="flex-1 overflow-y-auto p-5 space-y-4 bg-[#F6F9F8]/60">
+      <div className="flex-1 overflow-y-auto p-5 space-y-4 bg-[#F6F9F8] dark:bg-[#0B1413]/60 dark:bg-[#0E1918]/70">
         {messages.map((msg) => {
           const isUser = msg.role === 'user';
           return (
@@ -266,7 +266,7 @@ export const ChatView: React.FC<ChatViewProps> = ({ user, authReady, onBookShort
             >
               <div
                 className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl ${
-                  isUser ? 'bg-[#0F2624] text-white' : 'bg-[#E6F4F1] text-[#0F766E]'
+                  isUser ? 'bg-[#0F2624] text-white' : 'bg-[#E6F4F1] dark:bg-[#13312E] text-[#0F766E] dark:text-[#5EEAD4]'
                 }`}
               >
                 {isUser ? <User className="w-4 h-4" /> : <Bot className="w-4 h-4" />}
@@ -275,7 +275,7 @@ export const ChatView: React.FC<ChatViewProps> = ({ user, authReady, onBookShort
                 className={`max-w-[82%] rounded-2xl px-4 py-3 text-sm leading-relaxed text-start ${
                   isUser
                     ? 'bg-[#0F766E] text-white whitespace-pre-wrap'
-                    : 'bg-white text-[#0F2624] border border-[#DCE7E4]'
+                    : 'bg-white dark:bg-[#121E1D] text-[#0F2624] dark:text-[#ECF4F3] border border-[#DCE7E4] dark:border-[#243836]'
                 }`}
               >
                 {isUser ? msg.text : renderFormattedMessage(msg.text)}
@@ -286,17 +286,17 @@ export const ChatView: React.FC<ChatViewProps> = ({ user, authReady, onBookShort
 
         {loading && (
           <div className="flex items-start gap-3">
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#E6F4F1] text-[#0F766E]">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#E6F4F1] dark:bg-[#13312E] text-[#0F766E] dark:text-[#5EEAD4]">
               <Bot className="w-4 h-4" />
             </div>
-            <div className="rounded-2xl bg-white border border-[#DCE7E4] px-4 py-3 text-sm text-[#4E6562]">
+            <div className="rounded-2xl bg-white dark:bg-[#121E1D] border border-[#DCE7E4] dark:border-[#243836] px-4 py-3 text-sm text-[#4E6562] dark:text-[#9AB2AF]">
               {t.chat.loading}
             </div>
           </div>
         )}
 
         {error && (
-          <div className="rounded-xl bg-[#FEF3C7] border border-[#F59E0B]/30 px-4 py-3 text-sm text-[#92400E] text-start">
+          <div className="rounded-xl bg-[#FEF3C7] dark:bg-[#422006]/40 border border-[#F59E0B]/30 px-4 py-3 text-sm text-[#92400E] dark:text-[#FCD34D] text-start">
             {error}
           </div>
         )}
@@ -306,13 +306,13 @@ export const ChatView: React.FC<ChatViewProps> = ({ user, authReady, onBookShort
 
       {/* Quick suggestions */}
       {historyMessages.length === 0 && (
-        <div className="px-5 py-2.5 bg-white border-t border-[#ECF2F0] flex gap-2 overflow-x-auto">
+        <div className="px-5 py-2.5 bg-white dark:bg-[#121E1D] border-t border-[#ECF2F0] dark:border-[#1E302E] flex gap-2 overflow-x-auto">
           {t.chat.quickPrompts.map((prompt) => (
             <button
               key={prompt}
               type="button"
               onClick={() => sendMessage(prompt)}
-              className="min-h-[38px] shrink-0 rounded-xl border border-[#DCE7E4] bg-[#F6F9F8] px-3.5 py-1.5 text-xs font-medium text-[#0F2624] hover:border-[#0F766E]/50 hover:bg-[#E6F4F1]/50 transition-colors cursor-pointer whitespace-nowrap"
+              className="min-h-[38px] shrink-0 rounded-xl border border-[#DCE7E4] dark:border-[#243836] bg-[#F6F9F8] dark:bg-[#0B1413] px-3.5 py-1.5 text-xs font-medium text-[#0F2624] dark:text-[#ECF4F3] hover:border-[#0F766E]/50 dark:hover:border-[#2DD4BF]/50 hover:bg-[#E6F4F1] dark:bg-[#13312E]/50 dark:bg-[#13312E]/50 transition-colors cursor-pointer whitespace-nowrap"
             >
               {prompt}
             </button>
@@ -323,7 +323,7 @@ export const ChatView: React.FC<ChatViewProps> = ({ user, authReady, onBookShort
       {/* Input */}
       <form
         onSubmit={handleSubmit}
-        className="p-4 bg-white border-t border-[#ECF2F0] flex items-center gap-3"
+        className="p-4 bg-white dark:bg-[#121E1D] border-t border-[#ECF2F0] dark:border-[#1E302E] flex items-center gap-3"
       >
         <input
           type="text"
@@ -331,7 +331,7 @@ export const ChatView: React.FC<ChatViewProps> = ({ user, authReady, onBookShort
           maxLength={2000}
           onChange={(e) => setInput(e.target.value)}
           placeholder={t.chat.inputPlaceholder}
-          className="flex-1 min-h-[48px] rounded-xl border border-[#DCE7E4] bg-[#F6F9F8] px-4 text-sm text-[#0F2624] text-start focus:border-[#0F766E] focus:bg-white focus:outline-none"
+          className="flex-1 min-h-[48px] rounded-xl border border-[#DCE7E4] dark:border-[#243836] bg-[#F6F9F8] dark:bg-[#0B1413] px-4 text-sm text-[#0F2624] dark:text-[#ECF4F3] text-start focus:border-[#0F766E] focus:bg-white dark:focus:bg-[#121E1D] focus:outline-none"
         />
         <button
           type="submit"

@@ -37,11 +37,11 @@ export class ErrorBoundary extends Component<Props, State> {
       return (
         <div
           dir={lang === 'ar' ? 'rtl' : 'ltr'}
-          className="min-h-screen bg-[#F6F9F8] flex items-center justify-center p-6 text-center"
+          className="min-h-screen bg-[#F6F9F8] dark:bg-[#0B1413] flex items-center justify-center p-6 text-center"
         >
-          <div className="max-w-md w-full rounded-3xl bg-white border border-[#DCE7E4] p-8">
-            <h1 className="text-xl font-bold text-[#0F2624]">{copy.title}</h1>
-            <p className="mt-2 text-sm text-[#4E6562] leading-relaxed">{copy.subtitle}</p>
+          <div className="max-w-md w-full rounded-3xl bg-white dark:bg-[#121E1D] border border-[#DCE7E4] dark:border-[#243836] p-8">
+            <h1 className="text-xl font-bold text-[#0F2624] dark:text-[#ECF4F3]">{copy.title}</h1>
+            <p className="mt-2 text-sm text-[#4E6562] dark:text-[#9AB2AF] leading-relaxed">{copy.subtitle}</p>
             <button
               type="button"
               onClick={() => window.location.reload()}

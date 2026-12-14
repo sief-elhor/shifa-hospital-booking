@@ -35,9 +35,9 @@ interface AppointmentsViewProps {
 }
 
 const STATUS_COLORS: Record<AppointmentStatus, string> = {
-  confirmed: 'text-[#0F766E]',
-  cancelled: 'text-[#B91C1C]',
-  completed: 'text-[#4E6562]',
+  confirmed: 'text-[#0F766E] dark:text-[#5EEAD4]',
+  cancelled: 'text-[#B91C1C] dark:text-[#FCA5A5]',
+  completed: 'text-[#4E6562] dark:text-[#9AB2AF]',
 };
 
 export const AppointmentsView: React.FC<AppointmentsViewProps> = ({
@@ -159,12 +159,12 @@ export const AppointmentsView: React.FC<AppointmentsViewProps> = ({
 
   if (!user) {
     return (
-      <section className="mx-auto max-w-xl rounded-3xl bg-white border border-[#DCE7E4] p-8 sm:p-10 text-center">
-        <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#E6F4F1] text-[#0F766E]">
+      <section className="mx-auto max-w-xl rounded-3xl bg-white dark:bg-[#121E1D] border border-[#DCE7E4] dark:border-[#243836] p-8 sm:p-10 text-center">
+        <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#E6F4F1] dark:bg-[#13312E] text-[#0F766E] dark:text-[#5EEAD4]">
           <CalendarDays className="w-7 h-7" />
         </div>
-        <h2 className="text-xl font-bold text-[#0F2624]">{t.appointments.signedOutTitle}</h2>
-        <p className="mt-2 text-sm text-[#4E6562] leading-relaxed">
+        <h2 className="text-xl font-bold text-[#0F2624] dark:text-[#ECF4F3]">{t.appointments.signedOutTitle}</h2>
+        <p className="mt-2 text-sm text-[#4E6562] dark:text-[#9AB2AF] leading-relaxed">
           {t.appointments.signedOutSubtitle}
         </p>
         <button
@@ -192,20 +192,20 @@ export const AppointmentsView: React.FC<AppointmentsViewProps> = ({
   return (
     <section className="space-y-6">
       {notice && (
-        <div className="rounded-2xl bg-[#FEF3C7]/70 border border-[#F59E0B]/30 px-4 py-3 text-xs sm:text-sm text-[#92400E] text-start">
+        <div className="rounded-2xl bg-[#FEF3C7] dark:bg-[#422006]/40/70 dark:bg-[#422006]/40 border border-[#F59E0B]/30 px-4 py-3 text-xs sm:text-sm text-[#92400E] dark:text-[#FCD34D] text-start">
           {notice[lang]}
         </div>
       )}
 
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="text-start">
-          <h2 className="text-2xl font-bold text-[#0F2624]">{t.appointments.title}</h2>
-          <p className="mt-1 text-sm text-[#4E6562] tabular-nums">
+          <h2 className="text-2xl font-bold text-[#0F2624] dark:text-[#ECF4F3]">{t.appointments.title}</h2>
+          <p className="mt-1 text-sm text-[#4E6562] dark:text-[#9AB2AF] tabular-nums">
             {t.appointments.totalPrefix} {appointments.length}
           </p>
         </div>
 
-        <div className="inline-flex items-center gap-1 rounded-xl bg-[#ECF2F0] p-1 self-start">
+        <div className="inline-flex items-center gap-1 rounded-xl bg-[#ECF2F0] dark:bg-[#1A2B29] p-1 self-start">
           {(
             [
               { id: 'all', label: t.status.all },
@@ -219,8 +219,8 @@ export const AppointmentsView: React.FC<AppointmentsViewProps> = ({
               onClick={() => setFilter(tab.id)}
               className={`min-h-[36px] px-4 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                 filter === tab.id
-                  ? 'bg-white text-[#0F2624] shadow-xs'
-                  : 'text-[#4E6562] hover:text-[#0F2624]'
+                  ? 'bg-white dark:bg-[#121E1D] text-[#0F2624] dark:text-[#ECF4F3] shadow-xs'
+                  : 'text-[#4E6562] dark:text-[#9AB2AF] hover:text-[#0F2624] dark:hover:text-[#ECF4F3]'
               }`}
             >
               {tab.label}
@@ -230,14 +230,14 @@ export const AppointmentsView: React.FC<AppointmentsViewProps> = ({
       </div>
 
       {loading ? (
-        <div className="rounded-3xl bg-white border border-[#DCE7E4] p-10 flex items-center justify-center gap-2 text-sm text-[#4E6562]">
-          <Loader2 className="w-4 h-4 animate-spin text-[#0F766E]" />
+        <div className="rounded-3xl bg-white dark:bg-[#121E1D] border border-[#DCE7E4] dark:border-[#243836] p-10 flex items-center justify-center gap-2 text-sm text-[#4E6562] dark:text-[#9AB2AF]">
+          <Loader2 className="w-4 h-4 animate-spin text-[#0F766E] dark:text-[#5EEAD4]" />
           <span>{t.appointments.loading}</span>
         </div>
       ) : filtered.length === 0 ? (
-        <div className="rounded-3xl bg-white border border-[#DCE7E4] p-10 text-center">
-          <h3 className="text-lg font-bold text-[#0F2624]">{t.appointments.emptyTitle}</h3>
-          <p className="mt-1.5 text-sm text-[#4E6562]">{t.appointments.emptySubtitle}</p>
+        <div className="rounded-3xl bg-white dark:bg-[#121E1D] border border-[#DCE7E4] dark:border-[#243836] p-10 text-center">
+          <h3 className="text-lg font-bold text-[#0F2624] dark:text-[#ECF4F3]">{t.appointments.emptyTitle}</h3>
+          <p className="mt-1.5 text-sm text-[#4E6562] dark:text-[#9AB2AF]">{t.appointments.emptySubtitle}</p>
           <button
             type="button"
             onClick={onBrowseHospitals}
@@ -269,20 +269,20 @@ export const AppointmentsView: React.FC<AppointmentsViewProps> = ({
             return (
               <article
                 key={apt.id}
-                className="rounded-3xl bg-white border border-[#DCE7E4] p-5 flex flex-col gap-4"
+                className="rounded-3xl bg-white dark:bg-[#121E1D] border border-[#DCE7E4] dark:border-[#243836] p-5 flex flex-col gap-4"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="text-start min-w-0">
-                    <div className="flex flex-wrap items-center gap-2 text-xs text-[#4E6562]">
+                    <div className="flex flex-wrap items-center gap-2 text-xs text-[#4E6562] dark:text-[#9AB2AF]">
                       <span className={`font-bold ${STATUS_COLORS[apt.status]}`}>
                         {statusLabels[apt.status]}
                       </span>
                       <span aria-hidden="true">·</span>
                       <span>{displayDept}</span>
                     </div>
-                    <h3 className="mt-1 text-lg font-bold text-[#0F2624]">{displayDoctor}</h3>
-                    <p className="mt-0.5 flex items-center gap-1.5 text-sm text-[#4E6562]">
-                      <MapPin className="w-4 h-4 text-[#0F766E] shrink-0" />
+                    <h3 className="mt-1 text-lg font-bold text-[#0F2624] dark:text-[#ECF4F3]">{displayDoctor}</h3>
+                    <p className="mt-0.5 flex items-center gap-1.5 text-sm text-[#4E6562] dark:text-[#9AB2AF]">
+                      <MapPin className="w-4 h-4 text-[#0F766E] dark:text-[#5EEAD4] shrink-0" />
                       <span className="truncate">
                         {displayHospital} — {displayCity}
                       </span>
@@ -290,38 +290,38 @@ export const AppointmentsView: React.FC<AppointmentsViewProps> = ({
                   </div>
 
                   <div className="text-end shrink-0">
-                    <div className="text-xs text-[#4E6562]">{t.appointments.feeLabel}</div>
-                    <div className="text-base font-bold text-[#0F2624] tabular-nums whitespace-nowrap">
+                    <div className="text-xs text-[#4E6562] dark:text-[#9AB2AF]">{t.appointments.feeLabel}</div>
+                    <div className="text-base font-bold text-[#0F2624] dark:text-[#ECF4F3] tabular-nums whitespace-nowrap">
                       {apt.fee} {t.hospitals.currency}
                     </div>
                   </div>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-4 pt-3 border-t border-[#ECF2F0] text-sm text-[#0F2624] tabular-nums">
+                <div className="flex flex-wrap items-center gap-4 pt-3 border-t border-[#ECF2F0] dark:border-[#1E302E] text-sm text-[#0F2624] dark:text-[#ECF4F3] tabular-nums">
                   <span className="inline-flex items-center gap-1.5">
-                    <CalendarDays className="w-4 h-4 text-[#0F766E]" />
+                    <CalendarDays className="w-4 h-4 text-[#0F766E] dark:text-[#5EEAD4]" />
                     {formatDateDisplay(apt.date, lang)}
                   </span>
                   <span className="inline-flex items-center gap-1.5">
-                    <Clock className="w-4 h-4 text-[#0F766E]" />
+                    <Clock className="w-4 h-4 text-[#0F766E] dark:text-[#5EEAD4]" />
                     {formatTimeSlotDisplay(apt.timeSlot, lang)}
                   </span>
                 </div>
 
                 {apt.notes && (
-                  <p className="text-xs text-[#4E6562] bg-[#F6F9F8] rounded-xl p-3 text-start">
+                  <p className="text-xs text-[#4E6562] dark:text-[#9AB2AF] bg-[#F6F9F8] dark:bg-[#0B1413] rounded-xl p-3 text-start">
                     {t.appointments.notesPrefix} {apt.notes}
                   </p>
                 )}
 
                 {apt.cancelReason && apt.status === 'cancelled' && (
-                  <p className="text-xs text-[#B91C1C] bg-[#FEE2E2]/40 rounded-xl p-3 text-start">
+                  <p className="text-xs text-[#B91C1C] dark:text-[#FCA5A5] bg-[#FEE2E2]/40 dark:bg-[#450A0A]/40 rounded-xl p-3 text-start">
                     {lang === 'ar' ? 'سبب الإلغاء:' : 'Cancel reason:'} {apt.cancelReason}
                   </p>
                 )}
 
                 <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                  <span className="text-xs text-[#4E6562] text-start">
+                  <span className="text-xs text-[#4E6562] dark:text-[#9AB2AF] text-start">
                     {t.appointments.patientPrefix} {apt.patientName} ·{' '}
                     <span dir="ltr" className="tabular-nums">
                       {apt.patientPhone}
@@ -332,7 +332,7 @@ export const AppointmentsView: React.FC<AppointmentsViewProps> = ({
                       type="button"
                       disabled={cancellingId === apt.id}
                       onClick={() => setCancelTarget(apt)}
-                      className="min-h-[38px] inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold text-[#B91C1C] hover:bg-[#FEE2E2]/60 transition-colors cursor-pointer disabled:opacity-50 whitespace-nowrap"
+                      className="min-h-[38px] inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold text-[#B91C1C] dark:text-[#FCA5A5] hover:bg-[#FEE2E2]/60 dark:hover:bg-[#450A0A]/60 transition-colors cursor-pointer disabled:opacity-50 whitespace-nowrap"
                     >
                       <XCircle className="w-4 h-4 shrink-0" />
                       <span>
@@ -356,13 +356,13 @@ export const AppointmentsView: React.FC<AppointmentsViewProps> = ({
           onClick={() => setCancelTarget(null)}
         >
           <div
-            className="w-full max-w-md rounded-3xl bg-white border border-[#DCE7E4] p-6 shadow-xl space-y-4 text-start"
+            className="w-full max-w-md rounded-3xl bg-white dark:bg-[#121E1D] border border-[#DCE7E4] dark:border-[#243836] p-6 shadow-xl space-y-4 text-start"
             onClick={(e) => e.stopPropagation()}
           >
-            <h3 className="text-lg font-bold text-[#0F2624]">
+            <h3 className="text-lg font-bold text-[#0F2624] dark:text-[#ECF4F3]">
               {lang === 'ar' ? 'تأكيد إلغاء الموعد' : 'Confirm Cancellation'}
             </h3>
-            <p className="text-sm text-[#4E6562]">
+            <p className="text-sm text-[#4E6562] dark:text-[#9AB2AF]">
               {lang === 'ar'
                 ? 'يمكنك كتابة سبب الإلغاء (اختياري) وسيتم تحرير الموعد ليصبح متاحاً مجدداً.'
                 : 'Optionally share a reason for cancelling. The time slot will become available again.'}
@@ -375,7 +375,7 @@ export const AppointmentsView: React.FC<AppointmentsViewProps> = ({
               placeholder={
                 lang === 'ar' ? 'مثال: ظروف طارئة، تغيير الموعد...' : 'e.g., Schedule conflict...'
               }
-              className="w-full rounded-xl border border-[#DCE7E4] bg-[#F6F9F8] p-3 text-sm text-[#0F2624] focus:border-[#0F766E] focus:bg-white focus:outline-none resize-none"
+              className="w-full rounded-xl border border-[#DCE7E4] dark:border-[#243836] bg-[#F6F9F8] dark:bg-[#0B1413] p-3 text-sm text-[#0F2624] dark:text-[#ECF4F3] focus:border-[#0F766E] focus:bg-white dark:focus:bg-[#121E1D] focus:outline-none resize-none"
             />
             <div className="flex items-center justify-end gap-3 pt-1">
               <button
@@ -384,7 +384,7 @@ export const AppointmentsView: React.FC<AppointmentsViewProps> = ({
                   setCancelTarget(null);
                   setCancelReason('');
                 }}
-                className="min-h-[42px] px-4 rounded-xl border border-[#DCE7E4] text-sm font-medium text-[#0F2624] hover:bg-[#ECF2F0] cursor-pointer"
+                className="min-h-[42px] px-4 rounded-xl border border-[#DCE7E4] dark:border-[#243836] text-sm font-medium text-[#0F2624] dark:text-[#ECF4F3] hover:bg-[#ECF2F0] dark:hover:bg-[#1A2B29] cursor-pointer"
               >
                 {lang === 'ar' ? 'تراجع' : 'Keep Booking'}
               </button>

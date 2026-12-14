@@ -7,8 +7,10 @@ import {
   Home,
   Loader2,
   LogIn,
+  Moon,
   Search,
   Shield,
+  Sun,
   User,
 } from 'lucide-react';
 import {
@@ -26,6 +28,7 @@ import { OfflineIndicator } from './components/OfflineIndicator';
 import { ProfileView } from './components/ProfileView';
 import { PWAInstallButton } from './components/PWAInstallButton';
 import { HERO_IMAGE_URL, HOSPITALS, SPECIALTIES } from './data/hospitals';
+import { useTheme } from './context/ThemeContext';
 import { useLanguage } from './i18n/LanguageContext';
 import { auth, db, googleProvider, handleFirestoreError, OperationType } from './lib/firebase';
 import {
@@ -36,6 +39,7 @@ import { AppTab, Hospital, LocalizedText, SpecialtyOption, UserProfile } from '.
 
 export default function App() {
   const { lang, dir, t, toggleLang } = useLanguage();
+  const { isDark, toggleTheme } = useTheme();
 
   const [activeTab, setActiveTab] = useState<AppTab>('home');
   const [user, setUser] = useState<UserProfile | null>(null);
@@ -205,19 +209,19 @@ export default function App() {
   ];
 
   return (
-    <div dir={dir} lang={lang} className="min-h-screen bg-[#F6F9F8] text-[#0F2624] flex flex-col">
+    <div dir={dir} lang={lang} className="min-h-screen bg-[#F6F9F8] dark:bg-[#0B1413] text-[#0F2624] dark:text-[#ECF4F3] flex flex-col">
       {/* Top Bar: 3 clean zones with language toggle and primary auth action */}
-      <header className="sticky top-0 z-30 h-14 md:h-16 bg-white/90 backdrop-blur-md border-b border-[#DCE7E4] pt-safe">
+      <header className="sticky top-0 z-30 h-14 md:h-16 bg-white/90 dark:bg-[#121E1D]/90 backdrop-blur-md border-b border-[#DCE7E4] dark:border-[#243836] pt-safe">
         <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-4 sm:gap-8 px-4 sm:px-6 lg:px-8">
           <button
             type="button"
             onClick={() => setActiveTab('home')}
-            className="font-display text-xl font-bold tracking-tight text-[#0F766E] whitespace-nowrap shrink-0 cursor-pointer"
+            className="font-display text-xl font-bold tracking-tight text-[#0F766E] dark:text-[#5EEAD4] whitespace-nowrap shrink-0 cursor-pointer"
           >
             {t.brand}
           </button>
 
-          <nav className="hidden md:flex items-center gap-6 lg:gap-7 text-sm font-medium text-[#4E6562]">
+          <nav className="hidden md:flex items-center gap-6 lg:gap-7 text-sm font-medium text-[#4E6562] dark:text-[#9AB2AF]">
             {navItems.map((item) => {
               const active = activeTab === item.id;
               return (
@@ -227,8 +231,8 @@ export default function App() {
                   onClick={() => setActiveTab(item.id)}
                   className={`py-1 transition-colors whitespace-nowrap shrink-0 cursor-pointer border-b-2 ${
                     active
-                      ? 'text-[#0F766E] border-[#0F766E] font-semibold'
-                      : 'border-transparent hover:text-[#0F2624]'
+                      ? 'text-[#0F766E] dark:text-[#5EEAD4] border-[#0F766E] font-semibold'
+                      : 'border-transparent hover:text-[#0F2624] dark:hover:text-[#ECF4F3]'
                   }`}
                 >
                   {item.label}
@@ -237,14 +241,44 @@ export default function App() {
             })}
           </nav>
 
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={
+                isDark
+                  ? lang === 'ar'
+                    ? 'التبديل إلى الوضع الفاتح'
+                    : 'Switch to light mode'
+                  : lang === 'ar'
+                  ? 'التبديل إلى الوضع الداكن'
+                  : 'Switch to dark mode'
+              }
+              title={
+                isDark
+                  ? lang === 'ar'
+                    ? 'الوضع الفاتح'
+                    : 'Light Mode'
+                  : lang === 'ar'
+                  ? 'الوضع الداكن'
+                  : 'Dark Mode'
+              }
+              className="min-h-[40px] min-w-[40px] inline-flex items-center justify-center rounded-xl border border-[#DCE7E4] dark:border-[#243836] bg-white dark:bg-[#121E1D] text-[#0F2624] dark:text-[#ECF4F3] hover:bg-[#ECF2F0] dark:hover:bg-[#1A2B29] transition-colors cursor-pointer shrink-0"
+            >
+              {isDark ? (
+                <Sun className="w-4 h-4 text-[#FCD34D]" />
+              ) : (
+                <Moon className="w-4 h-4 text-[#0F766E] dark:text-[#5EEAD4]" />
+              )}
+            </button>
+
             <button
               type="button"
               onClick={toggleLang}
               aria-label={t.langSwitchAria}
-              className="min-h-[40px] inline-flex items-center gap-1.5 rounded-xl border border-[#DCE7E4] bg-white px-3 py-1.5 text-xs sm:text-sm font-medium text-[#0F2624] hover:bg-[#ECF2F0] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              className="min-h-[40px] inline-flex items-center gap-1.5 rounded-xl border border-[#DCE7E4] dark:border-[#243836] bg-white dark:bg-[#121E1D] px-3 py-1.5 text-xs sm:text-sm font-medium text-[#0F2624] dark:text-[#ECF4F3] hover:bg-[#ECF2F0] dark:hover:bg-[#1A2B29] transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
-              <Globe className="w-4 h-4 text-[#0F766E] shrink-0" />
+              <Globe className="w-4 h-4 text-[#0F766E] dark:text-[#5EEAD4] shrink-0" />
               <span>{t.langSwitchLabel}</span>
             </button>
 
@@ -252,7 +286,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setActiveTab('profile')}
-                className="min-h-[40px] inline-flex items-center gap-2 rounded-xl border border-[#DCE7E4] bg-white px-3 py-1.5 text-sm font-medium text-[#0F2624] hover:bg-[#ECF2F0] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                className="min-h-[40px] inline-flex items-center gap-2 rounded-xl border border-[#DCE7E4] dark:border-[#243836] bg-white dark:bg-[#121E1D] px-3 py-1.5 text-sm font-medium text-[#0F2624] dark:text-[#ECF4F3] hover:bg-[#ECF2F0] dark:hover:bg-[#1A2B29] transition-colors cursor-pointer whitespace-nowrap shrink-0"
               >
                 {user.photoURL ? (
                   <img
@@ -262,7 +296,7 @@ export default function App() {
                     className="h-6 w-6 rounded-full object-cover"
                   />
                 ) : (
-                  <User className="w-4 h-4 text-[#0F766E]" />
+                  <User className="w-4 h-4 text-[#0F766E] dark:text-[#5EEAD4]" />
                 )}
                 <span className="hidden sm:inline max-w-[100px] truncate">
                   {user.displayName.split(' ')[0]}
@@ -284,7 +318,7 @@ export default function App() {
 
       {authError && (
         <div className="mx-auto mt-3 max-w-7xl px-4 sm:px-6 lg:px-8 w-full">
-          <div className="rounded-xl bg-[#FEF3C7] border border-[#F59E0B]/30 px-4 py-2.5 text-xs font-medium text-[#92400E] flex items-center justify-between gap-4">
+          <div className="rounded-xl bg-[#FEF3C7] dark:bg-[#422006]/40 border border-[#F59E0B]/30 px-4 py-2.5 text-xs font-medium text-[#92400E] dark:text-[#FCD34D] flex items-center justify-between gap-4">
             <span>{authError}</span>
             <button
               type="button"
@@ -300,7 +334,7 @@ export default function App() {
       {/* Main Content */}
       <main className="flex-1 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 py-6 md:py-10 pb-24 md:pb-12">
         {dataNotice && (activeTab === 'home' || activeTab === 'hospitals') && (
-          <div className="mb-6 rounded-2xl bg-[#FEF3C7]/70 border border-[#F59E0B]/30 px-4 py-3 text-xs sm:text-sm text-[#92400E] text-start">
+          <div className="mb-6 rounded-2xl bg-[#FEF3C7] dark:bg-[#422006]/40/70 dark:bg-[#422006]/40 border border-[#F59E0B]/30 px-4 py-3 text-xs sm:text-sm text-[#92400E] dark:text-[#FCD34D] text-start">
             {dataNotice[lang]}
           </div>
         )}
@@ -310,10 +344,10 @@ export default function App() {
             {/* Hero 2-column split */}
             <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
               <div className="lg:col-span-6 flex flex-col justify-center space-y-6 text-start">
-                <h1 className="font-display text-[clamp(2rem,3.8vw,3.25rem)] font-bold leading-[1.2] text-[#0F2624]">
+                <h1 className="font-display text-[clamp(2rem,3.8vw,3.25rem)] font-bold leading-[1.2] text-[#0F2624] dark:text-[#ECF4F3]">
                   {t.hero.title}
                 </h1>
-                <p className="text-base sm:text-lg text-[#4E6562] leading-relaxed max-w-[54ch]">
+                <p className="text-base sm:text-lg text-[#4E6562] dark:text-[#9AB2AF] leading-relaxed max-w-[54ch]">
                   {t.hero.subtitle}
                 </p>
 
@@ -329,9 +363,9 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => setActiveTab('chat')}
-                    className="min-h-[48px] inline-flex items-center justify-center gap-2 rounded-xl border border-[#DCE7E4] bg-white px-5 py-3 text-sm font-semibold text-[#0F2624] hover:bg-[#ECF2F0] transition-colors cursor-pointer whitespace-nowrap"
+                    className="min-h-[48px] inline-flex items-center justify-center gap-2 rounded-xl border border-[#DCE7E4] dark:border-[#243836] bg-white dark:bg-[#121E1D] px-5 py-3 text-sm font-semibold text-[#0F2624] dark:text-[#ECF4F3] hover:bg-[#ECF2F0] dark:hover:bg-[#1A2B29] transition-colors cursor-pointer whitespace-nowrap"
                   >
-                    <Bot className="w-4 h-4 text-[#0F766E] shrink-0" />
+                    <Bot className="w-4 h-4 text-[#0F766E] dark:text-[#5EEAD4] shrink-0" />
                     <span>{t.hero.ctaChat}</span>
                   </button>
                   <PWAInstallButton />
@@ -339,7 +373,7 @@ export default function App() {
               </div>
 
               <div className="lg:col-span-6">
-                <div className="relative h-full min-h-[260px] lg:min-h-[380px] overflow-hidden rounded-3xl border border-[#DCE7E4] bg-[#ECF2F0]">
+                <div className="relative h-full min-h-[260px] lg:min-h-[380px] overflow-hidden rounded-3xl border border-[#DCE7E4] dark:border-[#243836] bg-[#ECF2F0] dark:bg-[#1A2B29]">
                   {!heroImgFailed ? (
                     <img
                       src={HERO_IMAGE_URL}
@@ -349,7 +383,7 @@ export default function App() {
                       className="h-full w-full object-cover"
                     />
                   ) : (
-                    <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#E6F4F1] to-[#D4EAE5] text-[#0F766E]">
+                    <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#E6F4F1] to-[#D4EAE5] text-[#0F766E] dark:text-[#5EEAD4]">
                       <Building2 className="w-16 h-16 opacity-60" />
                     </div>
                   )}
@@ -358,28 +392,28 @@ export default function App() {
             </section>
 
             {/* Full-width summary strip below hero */}
-            <section className="grid grid-cols-2 lg:grid-cols-4 gap-4 border-y border-[#DCE7E4] py-6 text-start">
+            <section className="grid grid-cols-2 lg:grid-cols-4 gap-4 border-y border-[#DCE7E4] dark:border-[#243836] py-6 text-start">
               <div>
-                <div className="text-2xl font-bold text-[#0F2624] tabular-nums">
+                <div className="text-2xl font-bold text-[#0F2624] dark:text-[#ECF4F3] tabular-nums">
                   {hospitals.length}+
                 </div>
-                <div className="mt-1 text-xs text-[#4E6562]">{t.stats.hospitalsLabel}</div>
+                <div className="mt-1 text-xs text-[#4E6562] dark:text-[#9AB2AF]">{t.stats.hospitalsLabel}</div>
               </div>
               <div>
-                <div className="text-2xl font-bold text-[#0F2624] tabular-nums">
+                <div className="text-2xl font-bold text-[#0F2624] dark:text-[#ECF4F3] tabular-nums">
                   {t.stats.doctorsValue}
                 </div>
-                <div className="mt-1 text-xs text-[#4E6562]">{t.stats.doctorsLabel}</div>
+                <div className="mt-1 text-xs text-[#4E6562] dark:text-[#9AB2AF]">{t.stats.doctorsLabel}</div>
               </div>
               <div>
-                <div className="text-2xl font-bold text-[#0F2624] tabular-nums">
+                <div className="text-2xl font-bold text-[#0F2624] dark:text-[#ECF4F3] tabular-nums">
                   {t.stats.assistantValue}
                 </div>
-                <div className="mt-1 text-xs text-[#4E6562]">{t.stats.assistantLabel}</div>
+                <div className="mt-1 text-xs text-[#4E6562] dark:text-[#9AB2AF]">{t.stats.assistantLabel}</div>
               </div>
               <div>
-                <div className="text-2xl font-bold text-[#0F2624]">{t.stats.pwaValue}</div>
-                <div className="mt-1 text-xs text-[#4E6562]">{t.stats.pwaLabel}</div>
+                <div className="text-2xl font-bold text-[#0F2624] dark:text-[#ECF4F3]">{t.stats.pwaValue}</div>
+                <div className="mt-1 text-xs text-[#4E6562] dark:text-[#9AB2AF]">{t.stats.pwaLabel}</div>
               </div>
             </section>
 
@@ -387,21 +421,21 @@ export default function App() {
             <section className="space-y-6">
               <div className="flex items-end justify-between gap-4">
                 <div className="text-start">
-                  <h2 className="text-2xl font-bold text-[#0F2624]">{t.home.featuredTitle}</h2>
-                  <p className="mt-1 text-sm text-[#4E6562]">{t.home.featuredSubtitle}</p>
+                  <h2 className="text-2xl font-bold text-[#0F2624] dark:text-[#ECF4F3]">{t.home.featuredTitle}</h2>
+                  <p className="mt-1 text-sm text-[#4E6562] dark:text-[#9AB2AF]">{t.home.featuredSubtitle}</p>
                 </div>
                 <button
                   type="button"
                   onClick={() => setActiveTab('hospitals')}
-                  className="text-sm font-semibold text-[#0F766E] hover:underline cursor-pointer whitespace-nowrap shrink-0"
+                  className="text-sm font-semibold text-[#0F766E] dark:text-[#5EEAD4] hover:underline cursor-pointer whitespace-nowrap shrink-0"
                 >
                   {t.home.viewAll}
                 </button>
               </div>
 
               {hospitalsLoading ? (
-                <div className="rounded-3xl bg-white border border-[#DCE7E4] p-10 flex items-center justify-center gap-2 text-sm text-[#4E6562]">
-                  <Loader2 className="w-4 h-4 animate-spin text-[#0F766E]" />
+                <div className="rounded-3xl bg-white dark:bg-[#121E1D] border border-[#DCE7E4] dark:border-[#243836] p-10 flex items-center justify-center gap-2 text-sm text-[#4E6562] dark:text-[#9AB2AF]">
+                  <Loader2 className="w-4 h-4 animate-spin text-[#0F766E] dark:text-[#5EEAD4]" />
                   <span>{lang === 'ar' ? 'جاري تحميل المستشفيات...' : 'Loading hospitals...'}</span>
                 </div>
               ) : (
@@ -423,20 +457,20 @@ export default function App() {
           <section className="space-y-6">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
               <div className="text-start">
-                <h1 className="text-2xl md:text-3xl font-bold text-[#0F2624]">
+                <h1 className="text-2xl md:text-3xl font-bold text-[#0F2624] dark:text-[#ECF4F3]">
                   {t.hospitals.title}
                 </h1>
-                <p className="mt-1 text-sm text-[#4E6562]">{t.hospitals.subtitle}</p>
+                <p className="mt-1 text-sm text-[#4E6562] dark:text-[#9AB2AF]">{t.hospitals.subtitle}</p>
               </div>
 
               <div className="relative w-full md:w-80">
-                <Search className="w-4 h-4 text-[#4E6562] absolute start-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Search className="w-4 h-4 text-[#4E6562] dark:text-[#9AB2AF] absolute start-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="search"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder={t.hospitals.searchPlaceholder}
-                  className="w-full min-h-[44px] rounded-xl border border-[#DCE7E4] bg-white ps-10 pe-4 text-sm text-[#0F2624] text-start focus:border-[#0F766E] focus:outline-none"
+                  className="w-full min-h-[44px] rounded-xl border border-[#DCE7E4] dark:border-[#243836] bg-white dark:bg-[#121E1D] ps-10 pe-4 text-sm text-[#0F2624] dark:text-[#ECF4F3] text-start focus:border-[#0F766E] focus:outline-none"
                 />
               </div>
             </div>
@@ -452,7 +486,7 @@ export default function App() {
                     className={`min-h-[40px] shrink-0 rounded-xl px-4 py-2 text-sm font-medium border transition-colors cursor-pointer whitespace-nowrap ${
                       active
                         ? 'bg-[#0F766E] text-white border-[#0F766E]'
-                        : 'bg-white text-[#0F2624] border-[#DCE7E4] hover:border-[#0F766E]/40'
+                        : 'bg-white dark:bg-[#121E1D] text-[#0F2624] dark:text-[#ECF4F3] border-[#DCE7E4] dark:border-[#243836] hover:border-[#0F766E]/40 dark:hover:border-[#2DD4BF]/50'
                     }`}
                   >
                     {spec.label[lang]}
@@ -462,14 +496,14 @@ export default function App() {
             </div>
 
             {hospitalsLoading ? (
-              <div className="rounded-3xl bg-white border border-[#DCE7E4] p-10 flex items-center justify-center gap-2 text-sm text-[#4E6562]">
-                <Loader2 className="w-4 h-4 animate-spin text-[#0F766E]" />
+              <div className="rounded-3xl bg-white dark:bg-[#121E1D] border border-[#DCE7E4] dark:border-[#243836] p-10 flex items-center justify-center gap-2 text-sm text-[#4E6562] dark:text-[#9AB2AF]">
+                <Loader2 className="w-4 h-4 animate-spin text-[#0F766E] dark:text-[#5EEAD4]" />
                 <span>{lang === 'ar' ? 'جاري تحميل المستشفيات...' : 'Loading hospitals...'}</span>
               </div>
             ) : filteredHospitals.length === 0 ? (
-              <div className="rounded-3xl bg-white border border-[#DCE7E4] p-10 text-center">
-                <p className="text-base font-bold text-[#0F2624]">{t.hospitals.noResultsTitle}</p>
-                <p className="mt-1 text-sm text-[#4E6562]">{t.hospitals.noResultsSubtitle}</p>
+              <div className="rounded-3xl bg-white dark:bg-[#121E1D] border border-[#DCE7E4] dark:border-[#243836] p-10 text-center">
+                <p className="text-base font-bold text-[#0F2624] dark:text-[#ECF4F3]">{t.hospitals.noResultsTitle}</p>
+                <p className="mt-1 text-sm text-[#4E6562] dark:text-[#9AB2AF]">{t.hospitals.noResultsSubtitle}</p>
                 <button
                   type="button"
                   onClick={() => {
@@ -526,8 +560,8 @@ export default function App() {
         )}
       </main>
 
-      <footer className="hidden md:block border-t border-[#DCE7E4] bg-white">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 lg:px-8 py-5 text-xs text-[#4E6562]">
+      <footer className="hidden md:block border-t border-[#DCE7E4] dark:border-[#243836] bg-white dark:bg-[#121E1D]">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 lg:px-8 py-5 text-xs text-[#4E6562] dark:text-[#9AB2AF]">
           <span>{t.footer.brandLine}</span>
           <span>{t.footer.emergencyLine}</span>
         </div>
@@ -547,7 +581,7 @@ export default function App() {
 
       <nav
         aria-label={t.nav.mainNavAria}
-        className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#DCE7E4] pb-safe"
+        className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-[#121E1D]/95 backdrop-blur-md border-t border-[#DCE7E4] dark:border-[#243836] pb-safe"
       >
         <div
           className={`grid h-16 items-center ${
@@ -563,7 +597,7 @@ export default function App() {
                 type="button"
                 onClick={() => setActiveTab(item.id)}
                 className={`min-h-[44px] flex flex-col items-center justify-center gap-1 transition-colors cursor-pointer px-1 ${
-                  active ? 'text-[#0F766E]' : 'text-[#4E6562]'
+                  active ? 'text-[#0F766E] dark:text-[#5EEAD4]' : 'text-[#4E6562] dark:text-[#9AB2AF]'
                 }`}
               >
                 <Icon className="w-5 h-5 shrink-0" />

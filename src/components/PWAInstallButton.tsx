@@ -43,14 +43,14 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({ variant = 'd
         <button
           type="button"
           onClick={handleClick}
-          className={`inline-flex items-center justify-center gap-2 rounded-xl border border-[#DCE7E4] bg-white text-[#0F2624] font-medium hover:bg-[#ECF2F0] transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+          className={`inline-flex items-center justify-center gap-2 rounded-xl border border-[#DCE7E4] dark:border-[#243836] bg-white dark:bg-[#121E1D] text-[#0F2624] dark:text-[#ECF4F3] font-medium hover:bg-[#ECF2F0] dark:hover:bg-[#1A2B29] transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
             variant === 'compact' ? 'min-h-[40px] px-3 py-2 text-xs' : 'min-h-[44px] px-4 py-2 text-sm'
           }`}
         >
           {isInstallable ? (
-            <Download className="w-4 h-4 text-[#0F766E] shrink-0" />
+            <Download className="w-4 h-4 text-[#0F766E] dark:text-[#5EEAD4] shrink-0" />
           ) : (
-            <Smartphone className="w-4 h-4 text-[#0F766E] shrink-0" />
+            <Smartphone className="w-4 h-4 text-[#0F766E] dark:text-[#5EEAD4] shrink-0" />
           )}
           <span>{isInstallable ? t.pwa.installShort : t.pwa.installDownload}</span>
         </button>
@@ -62,28 +62,28 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({ variant = 'd
           onClick={() => setShowGuide(false)}
         >
           <div
-            className="w-full max-w-md rounded-3xl bg-white p-6 border border-[#DCE7E4] shadow-xl text-start"
+            className="w-full max-w-md rounded-3xl bg-white dark:bg-[#121E1D] p-6 border border-[#DCE7E4] dark:border-[#243836] shadow-xl text-start"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-4">
               <div>
-                <h3 className="text-lg font-bold text-[#0F2624]">{t.pwa.modalTitle}</h3>
-                <p className="mt-1 text-sm text-[#4E6562]">{t.pwa.modalSubtitle}</p>
+                <h3 className="text-lg font-bold text-[#0F2624] dark:text-[#ECF4F3]">{t.pwa.modalTitle}</h3>
+                <p className="mt-1 text-sm text-[#4E6562] dark:text-[#9AB2AF]">{t.pwa.modalSubtitle}</p>
               </div>
               <button
                 type="button"
                 onClick={() => setShowGuide(false)}
                 aria-label={t.auth.close}
-                className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-xl text-[#4E6562] hover:bg-[#ECF2F0] cursor-pointer shrink-0"
+                className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-xl text-[#4E6562] dark:text-[#9AB2AF] hover:bg-[#ECF2F0] dark:hover:bg-[#1A2B29] cursor-pointer shrink-0"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <ol className="mt-5 space-y-3 text-sm text-[#0F2624] leading-relaxed">
+            <ol className="mt-5 space-y-3 text-sm text-[#0F2624] dark:text-[#ECF4F3] leading-relaxed">
               {steps.map((stepText, idx) => (
                 <li key={idx} className="flex gap-3">
-                  <span className="font-bold text-[#0F766E] tabular-nums shrink-0">
+                  <span className="font-bold text-[#0F766E] dark:text-[#5EEAD4] tabular-nums shrink-0">
                     {idx + 1}.
                   </span>
                   <span>{stepText}</span>
