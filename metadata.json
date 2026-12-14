@@ -1,0 +1,6 @@
+{
+  "name": "شفاء — مواعيد المستشفيات",
+  "description": "منصة وتطبيق ويب قابل للتثبيت على الهاتف لحجز مواعيد المستشفيات والعيادات، مع تسجيل دخول بحساب Google ومساعد طبي ذكي.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
